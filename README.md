@@ -1,8 +1,6 @@
 # StyleCom
 
-Official code for our ACM MM 2026 paper **StyleCom: Taming Style Transfer and Collage Prior for Training-Based Cross-Domain Image Composition**.
-
-[Paper (ACM Digital Library)](https://dl.acm.org/doi/10.1145/3767308.3835612)
+Official code for our ACM MM 2026 paper **[StyleCom: Taming Style Transfer and Collage Prior for Training-Based Cross-Domain Image Composition](https://dl.acm.org/doi/10.1145/3767308.3835612)**.
 
 <p align="center">
   <a href="assets/StyleCom_DiT.pdf">
