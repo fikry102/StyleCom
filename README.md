@@ -2,6 +2,8 @@
 
 Official code for our ACM MM 2026 paper **[StyleCom: Taming Style Transfer and Collage Prior for Training-Based Cross-Domain Image Composition](https://dl.acm.org/doi/10.1145/3767308.3835612)**.
 
+**Qualitative metric evaluation:** Code for evaluating the qualitative metrics will be released in the [StyleCom-eval repository](https://github.com/TaoYang1024/StyleCom-eval) (coming soon).
+
 <p align="center">
   <a href="assets/StyleCom_DiT.pdf">
     <img src="assets/StyleCom_DiT.png" alt="StyleCom DiT architecture" width="100%"/>
