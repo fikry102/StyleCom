@@ -12,7 +12,7 @@ Official code for our ACM MM 2026 paper **[StyleCom: Taming Style Transfer and C
 
 ## Overview
 
-StyleCom formulates training-based cross-domain image composition on top of **FLUX.1-dev** with lightweight **LoRA** adaptation and a **Collage Prior** ($I_{\text{col}}$). Given a photorealistic foreground cutout $\tilde{I}_f$, a stylized background $I_b$ masked at the target bounding box $B$, and a scene caption $c_{\text{text}}$, StyleCom stitches $\tilde{I}_f$ into $I_b$ to construct $I_{\text{col}}$, encodes it into conditioning tokens $z_b$ via the frozen VAE encoder, and jointly processes $[c_{\text{text}}, z_b, z_t]$ through DiT blocks to synthesize a style-consistent composite.
+StyleCom formulates training-based cross-domain image composition on top of **FLUX.1-dev** with lightweight **LoRA** adaptation and a **Collage Prior** ($`I_{\text{col}}`$). Given a photorealistic foreground cutout $`\tilde{I}_f`$, a stylized background $`I_b`$ masked at the target bounding box $`B`$, and a scene caption $`c_{\text{text}}`$, StyleCom stitches $`\tilde{I}_f`$ into $`I_b`$ to construct $`I_{\text{col}}`$, encodes it into conditioning tokens $`z_b`$ via the frozen VAE encoder, and jointly processes $`[c_{\text{text}}, z_b, z_t]`$ through DiT blocks to synthesize a style-consistent composite.
 
 ## Repository Structure
 
@@ -168,4 +168,4 @@ If you find this work useful for your research, please consider citing our paper
 
 ## Acknowledgments
 
-This codebase is built on top of [OminiControl](https://github.com/Yuanshi9815/OminiControl) and [FLUX.1-dev](https://huggingface.co/black-forest-labs/FLUX.1-dev). Benchmark evaluation follows [TF-ICON](https://github.com/Shilin-LU/TF-ICON) and AIComposer.
+This codebase is built on top of [OminiControl](https://github.com/Yuanshi9815/OminiControl) and [FLUX.1-dev](https://huggingface.co/black-forest-labs/FLUX.1-dev). Benchmark evaluation follows [TF-ICON](https://github.com/Shilin-LU/TF-ICON) and [AIComposer](https://github.com/sherlhw/AIComposer).
