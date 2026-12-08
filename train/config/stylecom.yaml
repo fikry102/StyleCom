@@ -1,0 +1,55 @@
+flux_path: "black-forest-labs/FLUX.1-dev"
+dtype: "bfloat16"
+
+model:
+  independent_condition: false
+
+train:
+  seed: 42
+  batch_size: 48
+  accumulate_grad_batches: 1
+  dataloader_workers: 8
+  save_interval: 200
+  sample_interval: 200
+  max_steps: 3000
+  gradient_checkpointing: true
+  save_path: "runs/stylecom"
+
+  dataset:
+    data_root: "./datasets/open-images-style600k"
+    original_root: "final_images_512"
+    mask_root: "final_masks_512"
+    stylized_root: "open-images-style500"
+    pairs_file: "pairs_final.json"
+    mask_list_file: "final_mask_valid.txt"
+    cache_file: ".dataset_index_style600k_filtered.json"
+    content_prompts_file: "content_prompts.json"
+    condition_size:
+      - 512
+      - 512
+    target_size:
+      - 512
+      - 512
+    drop_text_prob: 0.1
+    drop_image_prob: 0.0
+    position_scale: 1.0
+    preview_cases: 4
+    stitch_prior: true
+
+  wandb:
+    project: "StyleCom"
+    name: "stylecom"
+
+  lora_config:
+    r: 8
+    lora_alpha: 8
+    init_lora_weights: "gaussian"
+    target_modules: "(.*x_embedder|.*(?<!single_)transformer_blocks\\.[0-9]+\\.norm1\\.linear|.*(?<!single_)transformer_blocks\\.[0-9]+\\.attn\\.to_k|.*(?<!single_)transformer_blocks\\.[0-9]+\\.attn\\.to_q|.*(?<!single_)transformer_blocks\\.[0-9]+\\.attn\\.to_v|.*(?<!single_)transformer_blocks\\.[0-9]+\\.attn\\.to_out\\.0|.*(?<!single_)transformer_blocks\\.[0-9]+\\.ff\\.net\\.2|.*single_transformer_blocks\\.[0-9]+\\.norm\\.linear|.*single_transformer_blocks\\.[0-9]+\\.proj_mlp|.*single_transformer_blocks\\.[0-9]+\\.proj_out|.*single_transformer_blocks\\.[0-9]+\\.attn.to_k|.*single_transformer_blocks\\.[0-9]+\\.attn.to_q|.*single_transformer_blocks\\.[0-9]+\\.attn.to_v|.*single_transformer_blocks\\.[0-9]+\\.attn.to_out)"
+
+  optimizer:
+    type: "Prodigy"
+    params:
+      lr: 1
+      use_bias_correction: true
+      safeguard_warmup: true
+      weight_decay: 0.01

@@ -1,0 +1,30 @@
+# Python & notebook caches
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+
+# Virtual environments & OS files
+.venv/
+venv/
+.env
+.DS_Store
+Thumbs.db
+
+# Training outputs, checkpoints & datasets
+runs/
+outputs/
+datasets/
+wandb/
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.bin
+
+# Editor & build artifacts
+.vscode/
+.idea/
+build/
+dist/
+*.egg-info/
