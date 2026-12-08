@@ -182,3 +182,13 @@ If you find this work useful for your research, please consider citing our paper
 ## Acknowledgments
 
 This codebase is built on top of [OminiControl](https://github.com/Yuanshi9815/OminiControl) and [FLUX.1-dev](https://huggingface.co/black-forest-labs/FLUX.1-dev). Benchmark evaluation follows [TF-ICON](https://github.com/Shilin-LU/TF-ICON) and [AIComposer](https://github.com/sherlhw/AIComposer).
+
+## Star History
+
+<a href="https://www.star-history.com/?repos=fikry102%2Fstylecom&type=date&legend=top-left">
+ <picture>
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=fikry102/stylecom&type=date&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=fikry102/stylecom&type=date&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=fikry102/stylecom&type=date&legend=top-left" />
+ </picture>
+</a>
