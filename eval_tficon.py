@@ -37,7 +37,7 @@ def _list_cases_for_style(style_dir: str, layout: str) -> list[_Case]:
     if layout == "digit":
         names = [d for d in os.listdir(style_dir) if os.path.isdir(os.path.join(style_dir, d))]
         digit_names = sorted((d for d in names if d.isdigit()), key=int)
-        return [_Case(dirname=d, case_key=d, text_prompt="") for d in digit_names]
+        return [_Case(dirname=d, case_key=f"{int(d):04d}", text_prompt="") for d in digit_names]
 
     if layout == "prefix_prompt":
         cases: list[_Case] = []
