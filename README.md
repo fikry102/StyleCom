@@ -51,14 +51,27 @@ pip install -r requirements.txt
 
 ## OpenImages-Style-600k Dataset
 
-StyleCom introduces **OpenImages-Style-600k**, a large-scale dataset for training-based cross-domain image composition. Starting from OpenImages instance-segmentation images, we retain 255 standalone object categories (4%–30% mask area, capped at 1,000 images per category) and stylize each source image into 5 styles from Style30k using **TeleStyle**, followed by **DINOv2** similarity filtering ($\ge 0.21$):
+StyleCom introduces **OpenImages-Style-600k** ([ModelScope](https://modelscope.cn/datasets/fikry102/open-images-style600k)), a large-scale dataset for training-based cross-domain image composition. Starting from OpenImages instance-segmentation images, we retain 255 standalone object categories (4%–30% mask area, capped at 1,000 images per category) and stylize each source image into 5 styles from Style30k using **TeleStyle**, followed by **DINOv2** similarity filtering ($\ge 0.21$):
 
 - 96,061 retained source images (from 96,079 initial sources) paired with 141,019 instance masks;
 - 500 diverse visual styles;
 - 461,330 quality-filtered stylized composition targets (96.03% retention);
 - approximately 557k images in total, with offline **BLIP-2** (`blip2-flan-t5-xl`) scene captions for on-the-fly triplet sampling.
 
-Organize the dataset under `./datasets/open-images-style600k` (or update `train.dataset.data_root` in `train/config/stylecom.yaml`):
+Download and extract the dataset into `./datasets/open-images-style600k` (or update `train.dataset.data_root` in `train/config/stylecom.yaml`):
+
+```bash
+pip install modelscope
+modelscope download --dataset fikry102/open-images-style600k \
+  --local_dir ./datasets/open-images-style600k
+
+cd ./datasets/open-images-style600k
+tar -xf final_images_512.tar
+tar -xf final_masks_512.tar
+tar -xf open-images-style500.tar
+```
+
+After extraction, the directory layout should look like:
 
 ```text
 datasets/open-images-style600k/
