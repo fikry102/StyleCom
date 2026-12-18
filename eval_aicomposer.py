@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Multi-GPU inference for StyleCom on the AIComposer-Standard benchmark.
 
-Outputs lossless PNGs named ``<task_folder>.png`` under ``--output-dir``.
+Saves each lossless ``<task_folder>.png`` at the inference resolution (1024 x 1024 by default).
+The benchmark protocol resizes outputs to 512 x 512 separately for scoring.
 """
 
 from __future__ import annotations
@@ -118,7 +119,10 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--no-output-step-suffix", action="store_true", help="Do not append -<step>step to --output-dir.")
     parser.add_argument("--world-size", type=int, default=8, help="Number of GPUs to use.")
     parser.add_argument("--empty-prompt", action="store_true", help="Disable text prompt conditioning.")
-    parser.add_argument("--size", type=int, default=512, help="Square resolution (default: 512).")
+    parser.add_argument(
+        "--size", type=int, default=1024,
+        help="Square side length in pixels for inference and saved PNGs (default: %(default)s).",
+    )
     parser.add_argument("--steps", type=int, default=28)
     parser.add_argument("--guidance-scale", type=float, default=3.5)
     parser.add_argument("--seed", type=int, default=42)

@@ -103,7 +103,9 @@ Checkpoints and periodic validation preview grids are saved under `runs/stylecom
 
 ## Inference
 
-All paper results use the 3,000-step LoRA checkpoint with 28 denoising steps, guidance scale `3.5`, resolution $512 \times 512$, and seed `42` (single-pass feedforward denoising without image inversion or test-time optimization).
+StyleCom uses the 3,000-step LoRA checkpoint with 28 denoising steps, guidance scale `3.5`, and seed `42`. It generates composites at **512 × 512 on TF-ICON** and **1024 × 1024 on AIComposer-Standard** without image inversion or test-time optimization.
+
+In the commands below, replace `<timestamp>` with your training run's directory name.
 
 ### Single Image
 
@@ -114,7 +116,7 @@ python inference.py \
   --background path/to/bg.png \
   --bg-mask path/to/mask_bg_fg_fix.png \
   --prompt "A glass bowl with a cake and raspberries." \
-  --lora-path runs/stylecom/<timestamp>/ckpt/3000 \
+  --lora-path "runs/stylecom/<timestamp>/ckpt/3000" \
   --output output.png
 ```
 
@@ -125,7 +127,7 @@ Run multi-GPU inference on the TF-ICON benchmark (outputs `{Split}_{idx}.png` di
 ```bash
 python eval_tficon.py \
   --root-dir "TF-ICON Test Benchmark" \
-  --lora-dir runs/stylecom/<timestamp>/ckpt \
+  --lora-dir "runs/stylecom/<timestamp>/ckpt" \
   --checkpoint-step 3000 \
   --output-dir outputs/tficon_stylecom \
   --world-size 8
@@ -133,18 +135,27 @@ python eval_tficon.py \
 
 ### AIComposer-Standard Benchmark
 
-Prepare aspect-ratio-preserving square crops and run multi-GPU inference:
+To reproduce the reported results, put only the 272 AIComposer cases that do not overlap with TF-ICON in `AIComposer-benchmark/`. Both scripts process every case directory in this folder.
+
+First, crop each background and its mask to the largest square that fits the image, maximizing coverage of the annotated box.
 
 ```bash
 python scripts/prepare_aicomposer_standard.py --root AIComposer-benchmark
+```
 
+Check that preprocessing reports `Cases written: 272` and zero skipped cases. Then run StyleCom at **1024 × 1024** (the default).
+
+```bash
 python eval_aicomposer.py \
   --root-dir AIComposer-benchmark \
-  --lora-dir runs/stylecom/<timestamp>/ckpt \
+  --lora-dir "runs/stylecom/<timestamp>/ckpt" \
   --checkpoint-step 3000 \
   --output-dir outputs/aicomposer_stylecom \
+  --size 1024 \
   --world-size 8
 ```
+
+`eval_aicomposer.py` saves PNGs at the inference resolution. For the reported metrics, we resized all methods' outputs to **512 × 512** as needed before scoring. Perform this resize in the evaluation step. Passing `--size 512` changes the inference resolution itself.
 
 ## Main Results
 
