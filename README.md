@@ -4,6 +4,8 @@ Official code for our ACM MM 2026 paper **[StyleCom: Taming Style Transfer and C
 
 **Quantitative & qualitative metric evaluation:** Code for evaluating the benchmark metrics (CSD, CLIP-T, DINO-fg, SSIM-bg, LPIPS-bg) is released in the [StyleCom-Eval repository](https://github.com/lclichen/StyleCom-Eval).
 
+---
+
 ### Journal Version
 
 **December 19, 2026.** We submitted the extended journal version of StyleCom (*StyleCom: Cross-Domain Image Composition via Paired Style-Transfer Supervision and Collage Prior*) to *IEEE Transactions on Image Processing* (TIP). Relative to the ACM MM 2026 paper, the journal manuscript integrates the AIComposer benchmark into the main evaluation alongside TF-ICON, adds qualitative comparisons with Magic Insert, justifies the choice of TeleStyle against alternative stylization methods, diagnoses a bounding-box CSD evaluation bias, and expands the analysis of dataset curation and model behavior.
